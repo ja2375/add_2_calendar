@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:add_2_calendar/src/model/availability.dart';
 import 'package:add_2_calendar/src/model/recurrence.dart';
 
 /// Class that holds each event's info.
@@ -11,6 +12,9 @@ class Event {
   DateTime startDate;
   DateTime endDate;
   bool allDay;
+
+  /// How the event shows in the user's free/busy status. Defaults to busy.
+  Availability availability;
 
   IOSParams iosParams;
   AndroidParams androidParams;
@@ -24,6 +28,7 @@ class Event {
     required this.endDate,
     this.timeZone,
     this.allDay = false,
+    this.availability = Availability.busy,
     this.iosParams = const IOSParams(),
     this.androidParams = const AndroidParams(),
     this.recurrence,
@@ -38,6 +43,7 @@ class Event {
       'endDate': endDate.millisecondsSinceEpoch,
       'timeZone': timeZone,
       'allDay': allDay,
+      'availability': availability.index,
       'recurrence': recurrence?.toJson(),
     };
 

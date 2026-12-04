@@ -45,7 +45,8 @@ class Add2CalendarPlugin: FlutterPlugin, MethodCallHandler, ActivityAware {
               call.argument("timeZone") as String?,
               call.argument("allDay")!!,
               call.argument("recurrence") as HashMap<String, Any>?,
-              call.argument("invites") as String?
+              call.argument("invites") as String?,
+              call.argument<Int>("availability") ?: CalendarContract.Events.AVAILABILITY_BUSY
           )
           result.success(success)
 
@@ -83,7 +84,8 @@ class Add2CalendarPlugin: FlutterPlugin, MethodCallHandler, ActivityAware {
         timeZone: String?,
         allDay: Boolean,
         recurrence: HashMap<String, Any>?,
-        invites: String?
+        invites: String?,
+        availability: Int
     ): Boolean {
 
         val mContext: Context = if (activity != null) activity!!.applicationContext else context!!
@@ -103,6 +105,7 @@ class Add2CalendarPlugin: FlutterPlugin, MethodCallHandler, ActivityAware {
 
         intent.putExtra(CalendarContract.Events.EVENT_TIMEZONE, timeZone)
         intent.putExtra(CalendarContract.Events.EVENT_END_TIMEZONE, timeZone)
+        intent.putExtra(CalendarContract.Events.AVAILABILITY, availability)
         intent.putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, start)
         intent.putExtra(CalendarContract.EXTRA_EVENT_END_TIME, end)
         intent.putExtra(CalendarContract.EXTRA_EVENT_ALL_DAY, allDay)

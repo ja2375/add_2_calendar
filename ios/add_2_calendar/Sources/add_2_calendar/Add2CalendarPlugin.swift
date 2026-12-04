@@ -56,14 +56,15 @@ public class Add2CalendarPlugin: NSObject, FlutterPlugin {
         let alarmInterval = args["alarmInterval"] as? Double
         let allDay = args["allDay"] as! Bool
         let url = args["url"] as? String
+        let availability = args["availability"] as? Int ?? EKEventAvailability.busy.rawValue
         
         let eventStore = EKEventStore()
-        let event = createEvent(eventStore: eventStore, alarmInterval: alarmInterval, title: title, description: description, location: location, timeZone: timeZone, startDate: startDate, endDate: endDate, allDay: allDay, url: url, args: args)
+        let event = createEvent(eventStore: eventStore, alarmInterval: alarmInterval, title: title, description: description, location: location, timeZone: timeZone, startDate: startDate, endDate: endDate, allDay: allDay, url: url, availability: availability, args: args)
 
         presentCalendarModalToAddEvent(event, eventStore: eventStore)
     }
     
-    private func createEvent(eventStore: EKEventStore, alarmInterval: Double?, title: String, description: String?, location: String?, timeZone: TimeZone?, startDate: Date?, endDate: Date?, allDay: Bool, url: String?, args: [String:Any]) -> EKEvent {
+    private func createEvent(eventStore: EKEventStore, alarmInterval: Double?, title: String, description: String?, location: String?, timeZone: TimeZone?, startDate: Date?, endDate: Date?, allDay: Bool, url: String?, availability: Int, args: [String:Any]) -> EKEvent {
         let event = EKEvent(eventStore: eventStore)
         if let alarm = alarmInterval{
             event.addAlarm(EKAlarm(relativeOffset: alarm*(-1)))
@@ -84,6 +85,7 @@ public class Add2CalendarPlugin: NSObject, FlutterPlugin {
             event.url = URL(string: url);
         }
         event.isAllDay = allDay
+        event.availability = EKEventAvailability(rawValue: availability) ?? .busy
         
         if let recurrence = args["recurrence"] as? [String:Any]{
             let interval = recurrence["interval"] as! Int

@@ -84,6 +84,16 @@ You can add recurrency to your events by specifying a frequency. Optional parame
     );
 ```
 
+## Availability
+You can set how the event shows in the user's free/busy status. It defaults to `Availability.busy`.
+
+```dart
+Event(
+  ...
+  availability: Availability.free,
+);
+```
+
 ## iOS language support
 By default the ios screen that appears to save the event will be displayed in English, to support diffrent languages, add to your info.plist the languages you are supporting.
 
